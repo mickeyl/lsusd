@@ -2,6 +2,13 @@
 
 All notable user-facing changes to LSUSD are documented in this file.
 
+## [macOS 2.1.4] - 2026-12-18
+
+### Fixed
+
+- Prevent a menu-bar crash when two device rows share an IOKit registry ID
+  during a USB update. Each row keeps its own connection status.
+
 ## [2.1.3] - 2026-10-17 (CLI)
 
 - Keep the CLI version aligned with the macOS 2.1.3 release. CLI behavior is

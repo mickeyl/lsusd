@@ -5,16 +5,14 @@ public enum USBDeviceDisplayState: Hashable, Sendable {
 }
 
 public struct USBDeviceDisplayItem: Identifiable, Hashable, Sendable {
-    public let id: USBDevice.ID
+    public var id: some Hashable & Sendable { device.displayIdentity }
     public let device: USBDevice
     public let state: USBDeviceDisplayState
 
     public init(
-        id: USBDevice.ID? = nil,
         device: USBDevice,
         state: USBDeviceDisplayState
     ) {
-        self.id = id ?? device.id
         self.device = device
         self.state = state
     }
@@ -24,19 +22,25 @@ public struct USBDeviceDisplayCycle: Sendable {
     private var baselineIdentities: Set<USBDeviceDisplayIdentity> = []
     private var currentIdentities: Set<USBDeviceDisplayIdentity> = []
     private var knownDevices: [USBDeviceDisplayIdentity: USBDevice] = [:]
-    private var displayIDs: [USBDeviceDisplayIdentity: USBDevice.ID] = [:]
     private var orderedIdentities: [USBDeviceDisplayIdentity] = []
 
     public init(devices: [USBDevice] = []) {
         reset(to: devices)
     }
 
+    public var devices: [USBDevice] {
+        orderedIdentities.compactMap { knownDevices[$0] }
+    }
+
     public var items: [USBDeviceDisplayItem] {
-        orderedIdentities.compactMap { identity in
-            guard let id = displayIDs[identity],
-                  let device = knownDevices[identity] else {
-                return nil
-            }
+        items(for: devices)
+    }
+
+    public func items(for visibleDevices: [USBDevice]) -> [USBDeviceDisplayItem] {
+        // Retained and live rows can share a registry ID when USB metadata changes.
+        visibleDevices.compactMap { visibleDevice in
+            let identity = visibleDevice.displayIdentity
+            guard let device = knownDevices[identity] else { return nil }
             let state: USBDeviceDisplayState
             if !currentIdentities.contains(identity) {
                 state = .removed
@@ -45,13 +49,12 @@ public struct USBDeviceDisplayCycle: Sendable {
             } else {
                 state = .unchanged
             }
-            return USBDeviceDisplayItem(id: id, device: device, state: state)
+            return USBDeviceDisplayItem(device: device, state: state)
         }
     }
 
     public mutating func reset(to devices: [USBDevice]) {
         knownDevices = [:]
-        displayIDs = [:]
         orderedIdentities = []
         updateKnownDevices(with: devices)
         baselineIdentities = Set(devices.map(\.displayIdentity))
@@ -68,7 +71,6 @@ public struct USBDeviceDisplayCycle: Sendable {
             let identity = device.displayIdentity
             if knownDevices[identity] == nil {
                 orderedIdentities.append(identity)
-                displayIDs[identity] = device.id
             }
             knownDevices[identity] = device
         }

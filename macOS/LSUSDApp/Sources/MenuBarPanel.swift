@@ -76,7 +76,8 @@ struct MenuBarPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             scopeButtons
 
-            if displayedItems.isEmpty {
+            let items = displayedItems
+            if items.isEmpty {
                 Text(emptyDescription)
                     .font(.callout)
                     .foregroundStyle(.secondary)
@@ -84,7 +85,7 @@ struct MenuBarPanel: View {
             } else {
                 ScrollView {
                     LazyVStack(spacing: 0) {
-                        ForEach(displayedItems) { item in
+                        ForEach(items) { item in
                             Button {
                                 guard item.state != .removed else { return }
                                 model.selectedSection = selectedWindowSection
@@ -227,25 +228,17 @@ struct MenuBarPanel: View {
     }
 
     private var displayedItems: [USBDeviceDisplayItem] {
-        let items: [USBDeviceDisplayItem]
         switch model.menuDeviceScope {
-        case .all: items = deviceCycle.items
-        case .serial: items = serialDeviceCycle.items
+            case .all:
+                let devices = model.visibleDevices(
+                    from: deviceCycle.devices,
+                    serialCandidates: serialDeviceCycle.devices
+                )
+                return deviceCycle.items(for: devices)
+            case .serial:
+                let devices = model.visibleSerialDevices(from: serialDeviceCycle.devices)
+                return serialDeviceCycle.items(for: devices)
         }
-
-        let itemByDeviceID = Dictionary(uniqueKeysWithValues: items.map { ($0.device.id, $0) })
-        let serialCandidates = serialDeviceCycle.items.map(\.device)
-        let visibleDevices: [USBDevice]
-        switch model.menuDeviceScope {
-        case .all:
-            visibleDevices = model.visibleDevices(
-                from: items.map(\.device),
-                serialCandidates: serialCandidates
-            )
-        case .serial:
-            visibleDevices = model.visibleSerialDevices(from: items.map(\.device))
-        }
-        return visibleDevices.compactMap { itemByDeviceID[$0.id] }
     }
 
     private var emptyDescription: String {
@@ -286,7 +279,7 @@ struct MenuBarPanel: View {
     }
 
     private func isSerialDevice(_ device: USBDevice) -> Bool {
-        model.isSerialDevice(device, among: serialDeviceCycle.items.map(\.device))
+        model.isSerialDevice(device, among: serialDeviceCycle.devices)
     }
 
     private func rowTint(for state: USBDeviceDisplayState) -> Color {

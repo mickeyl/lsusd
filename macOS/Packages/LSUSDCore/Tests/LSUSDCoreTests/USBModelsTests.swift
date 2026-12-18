@@ -99,6 +99,19 @@ struct USBModelsTests {
         #expect(cycle.items[0].device.resolvedDeviceNode == "/dev/cu.usbmodem1")
     }
 
+    @Test func displayCycleDistinguishesRowsSharingARegistryID() {
+        let previous = sampleDevice(serial: "?")
+        let current = sampleDevice(serial: "SERIAL")
+        var cycle = USBDeviceDisplayCycle(devices: [previous])
+        cycle.update(with: [current])
+
+        #expect(Set(cycle.items.map(\.id)).count == 2)
+        #expect(cycle.items(for: [current, previous]) == [
+            USBDeviceDisplayItem(device: current, state: .added),
+            USBDeviceDisplayItem(device: previous, state: .removed)
+        ])
+    }
+
     @Test func displayCycleResetClearsTransientStates() {
         let added = sampleDevice(id: 2)
         var cycle = USBDeviceDisplayCycle(devices: [sampleDevice(id: 1)])
@@ -116,11 +129,13 @@ struct USBModelsTests {
         var cycle = USBDeviceDisplayCycle(devices: [original])
         cycle.update(with: [])
 
+        let originalIDs = cycle.items.map(\.id)
         let reconnected = sampleDevice(id: 2, serial: "?")
         cycle.update(with: [reconnected])
 
+        #expect(cycle.items.map(\.id) == originalIDs)
         #expect(cycle.items == [
-            USBDeviceDisplayItem(id: original.id, device: reconnected, state: .unchanged)
+            USBDeviceDisplayItem(device: reconnected, state: .unchanged)
         ])
     }
 
@@ -138,7 +153,7 @@ struct USBModelsTests {
                 device: sampleDevice(id: 1, locationID: 0x01300000),
                 state: .removed
             ),
-            USBDeviceDisplayItem(id: added.id, device: reconnected, state: .added)
+            USBDeviceDisplayItem(device: reconnected, state: .added)
         ])
     }
 
@@ -153,8 +168,8 @@ struct USBModelsTests {
         cycle.update(with: [reconnectedFirst, reconnectedSecond])
 
         #expect(cycle.items == [
-            USBDeviceDisplayItem(id: first.id, device: reconnectedFirst, state: .unchanged),
-            USBDeviceDisplayItem(id: second.id, device: reconnectedSecond, state: .unchanged)
+            USBDeviceDisplayItem(device: reconnectedFirst, state: .unchanged),
+            USBDeviceDisplayItem(device: reconnectedSecond, state: .unchanged)
         ])
     }
 

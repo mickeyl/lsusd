@@ -26,7 +26,7 @@ one action per path. Event history exports preserve the watch fields:
 CLI 2.1.2 also uses em dashes for missing values and automatic terminal colors.
 The native app uses em dashes in its SwiftUI interface and retains `?` in
 machine-readable exports. Terminal colors do not apply to the app. The current
-macOS app release is 2.1.3 (`macos-v2.1.3`), published separately from CLI
+macOS app release is 2.1.4 (`macos-v2.1.4`), published separately from CLI
 releases.
 
 ## Architecture

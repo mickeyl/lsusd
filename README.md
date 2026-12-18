@@ -51,12 +51,9 @@ nodes, event history, and plain-text, CSV, and JSON export.
   <img src="docs/images/lsusd-menubar.png" alt="LSUSD for macOS menu-bar popover showing USB and serial devices with color-coded speed badges" width="390">
 </p>
 
-### What's new in macOS 2.1.3
+### What's new in macOS 2.1.4
 
-- Shows available serial device nodes in the USB list, topology, inspector,
-  menu-bar panel, and exports, including multiple ports per device.
-- Copies individual serial port paths from a right-click menu.
-- Uses the CLI-compatible `device` export field in place of `location`.
+- Fixes a crash when the menu-bar panel refreshes while USB device details change.
 
 See the complete [changelog](CHANGELOG.md) for release history.
 
