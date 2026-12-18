@@ -20,8 +20,7 @@ that stale `system_profiler` data type.
 
 ## What's new in CLI 2.1.3
 
-CLI behavior is unchanged from 2.1.2. The version aligns with the macOS app
-release. CLI 2.1.2 introduced the following changes:
+CLI behavior is unchanged from 2.1.2. This version matched macOS 2.1.3. CLI 2.1.2 introduced the following changes:
 
 - Shows available serial ports directly in the default USB device list and tree,
   including multiple ports belonging to one device.
@@ -42,10 +41,25 @@ menu-bar label shows the current USB and USB-serial device counts as
 `USB·serial`. IOKit first-match and termination notifications keep the label,
 the popover, and the event history current without polling.
 
-The compact popover provides switchable USB and serial device lists plus
-inline settings and quit controls. A separate device window covers the full
-CLI surface: device details, optional hubs, expandable topology, serial device
-nodes, event history, and plain-text, CSV, and JSON export.
+Click either count in the popover to switch between USB devices and serial
+ports. While it stays open, badges mark devices that appear or disappear.
+Refresh to reset the badges. In Settings, show hubs or sort by name, speed,
+or device type.
+
+Choose **Show All Devices** to open the main window.
+
+- **Devices** and **Serial** support search and inspection. Right-click a
+  serial port to copy its path. Multi-port devices offer one action per port.
+- **Topology** remembers your choice of Tree or Graph. Tree follows the hub
+  setting. Graph always shows every hub and fits the entire USB hierarchy
+  into the window. Zoom in and scroll for detail, or fit all devices again.
+  Search dims other devices so you can still follow the cables. Select a
+  device to highlight its path to the Mac and inspect it.
+- **Events** records serial ports present at startup and subsequent connections
+  and disconnections. Clear the history from the toolbar.
+- Copy or export device lists and event history as JSON, CSV, or tab-separated
+  text. The app fills missing manufacturer and product names independently
+  from its offline `usb.ids` database, including in exports.
 
 <p align="center">
   <img src="docs/images/lsusd-menubar.png" alt="LSUSD for macOS menu-bar popover showing USB and serial devices with color-coded speed badges" width="390">
@@ -65,8 +79,8 @@ The app is deliberately independent from the CLI package. Install either or
 both products:
 
 ```bash
-brew install lsusd
-brew install --cask lsusd-menubar
+brew install mickeyl/formulae/lsusd
+brew install --cask mickeyl/formulae/lsusd-menubar
 ```
 
 For local development, install XcodeGen and Shark, then use:
@@ -261,4 +275,5 @@ added or removed device rows.
 
 ## License
 
-MIT
+LSUSD source code is [MIT licensed](LICENSE). The macOS app includes the
+[USB ID Repository data and its separate GPLv3 license](macOS/README.md#offline-usb-names).

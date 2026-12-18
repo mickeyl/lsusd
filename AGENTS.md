@@ -21,6 +21,12 @@ The CLI provides these discovery and output contracts:
   a TTY, `TERM` is not `dumb`, and `NO_COLOR` is unset. Apply styling after
   computing column widths; data formats never contain ANSI codes.
 
+## User documentation
+
+Document every feature in both `README.md` and `lsusd.1`. Keep app-only
+features in the macOS section of the man page. Summarize notable user-visible
+changes in `CHANGELOG.md` by product and release. Omit internal commit history.
+
 ## Native macOS App
 
 - `macOS/project.yml` is the XcodeGen source of truth. Do not hand-edit the

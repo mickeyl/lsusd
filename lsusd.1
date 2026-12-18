@@ -1,4 +1,4 @@
-.TH LSUSD 1 "2026-10-17" "lsusd 2.1.3" "User Commands"
+.TH LSUSD 1 "2026-12-18" "lsusd 2.1.3" "User Commands"
 .SH NAME
 lsusd \- list USB devices with their associated USB metadata
 .SH SYNOPSIS
@@ -159,6 +159,35 @@ Print the version number and exit.
 .TP
 .BR \-h ", " \-\-help
 Show a help message and exit.
+.SH MACOS MENU BAR APP
+LSUSD for macOS 26 and later is a separate graphical companion.
+Install it with
+.BR "brew install \-\-cask mickeyl/formulae/lsusd\-menubar" .
+The menu bar shows USB and serial device counts.
+Click a count in the popover to switch lists.
+Badges mark devices added or removed while the popover is open.
+Refresh to reset the badges.
+Settings control hub visibility and sorting by name, speed, or device type.
+.PP
+Choose Show All Devices to open the main window.
+Search the Devices and Serial lists, select a device to inspect it,
+or right-click a serial port to copy its path.
+Multi-port devices offer a separate action for each port.
+.PP
+Topology remembers the selected view.
+Tree shows expandable branches and follows the hub setting.
+Graph displays every hub and device at once.
+Select a device to highlight its cable path back to the Mac.
+Search dims other devices while keeping connections visible.
+Use the zoom controls to inspect a branch or fit the whole graph.
+.PP
+Events lists serial ports present at startup and subsequent additions
+and removals. The toolbar can clear the history.
+Copy or export device lists and events as JSON, CSV, or tab-separated text.
+The app fills missing vendor and product names independently from its
+bundled offline
+.I usb.ids
+database. The CLI looks for a locally installed database instead.
 .SH EXIT STATUS
 .TP
 .B 0
