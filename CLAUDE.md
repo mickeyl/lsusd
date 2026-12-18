@@ -34,6 +34,10 @@ The CLI provides these discovery and output contracts:
 - The menu-bar label shows `USB·serial` counts. The popover uses the USB and
   serial count controls to switch lists; settings and quit are icon-only
   controls at the bottom, with settings shown inline.
+- LSUSDCore bundles usb.ids and its license for offline name fallback. Keep
+  device-provided names first and follow the refresh steps in macOS/README.md.
+- Topology has a tree and a graph. Always build the graph from the full
+  snapshot so hiding hubs elsewhere cannot change the displayed cabling.
 - Use native macOS controls, semantic system colors, SF Symbols, and the system
   typeface. Do not add custom fonts.
 - Keep the App Sandbox USB and user-selected file entitlements intact.

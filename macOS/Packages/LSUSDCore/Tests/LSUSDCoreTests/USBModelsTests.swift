@@ -173,6 +173,23 @@ struct USBModelsTests {
         ])
     }
 
+    @Test func graphPreservesNestedHubsAndIndependentRoots() {
+        func node(_ id: UInt64, _ children: [USBTopologyNode] = []) -> USBTopologyNode {
+            USBTopologyNode(device: sampleDevice(id: id, hub: !children.isEmpty), children: children)
+        }
+
+        let graph = USBTopologyGraph([node(1, [node(2), node(3, [node(4), node(5)])]), node(6)])
+        #expect(graph.rows == 4)
+        #expect(graph.columns == 3)
+        #expect(graph.vertices.map(\.id) == [1, 2, 3, 4, 5, 6])
+        #expect(graph.vertices.map(\.column) == [0, 1, 1, 2, 2, 0])
+        #expect(graph.vertices.map(\.row) == [0.75, 0, 1.5, 1, 2, 3])
+        #expect(graph.path(to: 5) == [1, 3, 5])
+        #expect(graph.path(to: 6) == [6])
+        #expect(graph.path(to: 99).isEmpty)
+        #expect(USBTopologyGraph([]).vertices.isEmpty)
+    }
+
     private func sampleDevice(
         id: UInt64 = 1,
         release: UInt16? = 0x0100,

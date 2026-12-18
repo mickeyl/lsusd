@@ -13,6 +13,7 @@ let package = Package(
     targets: [
         .target(
             name: "LSUSDCore",
+            resources: [.process("Resources")],
             linkerSettings: [
                 .linkedFramework("IOKit"),
             ]

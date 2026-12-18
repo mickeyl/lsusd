@@ -2,6 +2,16 @@
 
 All notable user-facing changes to LSUSD are documented in this file.
 
+## [macOS 2.2.0] - 2026-12-18
+
+### Added
+
+- Switch between the expandable tree and a zoomable USB graph in Topology.
+  The graph includes all hubs. Select a device to trace its connection to
+  the Mac and open the inspector.
+- Fill missing vendor and product names from a bundled offline USB ID
+  database while preserving names reported by the device.
+
 ## [macOS 2.1.4] - 2026-12-18
 
 ### Fixed

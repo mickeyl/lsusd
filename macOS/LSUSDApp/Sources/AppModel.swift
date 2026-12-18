@@ -184,7 +184,7 @@ final class AppModel {
         if events.count > 250 { events.removeLast(events.count - 250) }
     }
 
-    private func matchesSearch(_ device: USBDevice) -> Bool {
+    func matchesSearch(_ device: USBDevice) -> Bool {
         guard !searchText.isEmpty else { return true }
         let needle = searchText.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
         return [

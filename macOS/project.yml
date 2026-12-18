@@ -21,6 +21,10 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: Packages/LSUSDCore/Sources/LSUSDCore
+        excludes:
+          - Resources
+      - path: Packages/LSUSDCore/Sources/LSUSDCore/Resources
+        buildPhase: resources
     dependencies:
       - sdk: IOKit.framework
     settings:
@@ -31,7 +35,7 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
         GENERATE_INFOPLIST_FILE: YES
         CURRENT_PROJECT_VERSION: 14
-        MARKETING_VERSION: 2.1.4
+        MARKETING_VERSION: 2.2.0
 
   LSUSD:
     type: application
@@ -55,7 +59,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: NANNL9SK66
         CURRENT_PROJECT_VERSION: 14
-        MARKETING_VERSION: 2.1.4
+        MARKETING_VERSION: 2.2.0
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       configs:

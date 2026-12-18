@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 
 struct MainWindowView: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("showTopologyGraph") private var showGraph = false
     @State private var isExporting = false
     @State private var exportDocument = USBDataDocument()
     @State private var exportType: UTType = .json
@@ -50,7 +51,11 @@ struct MainWindowView: View {
         case .devices:
             DeviceTable(devices: model.visibleDevices, selection: selection)
         case .topology:
-            TopologyView(nodes: model.visibleTopology, selection: selection)
+            if showGraph && !model.topology.isEmpty {
+                TopologyGraphView(graph: USBTopologyGraph(model.topology), selection: selection)
+            } else {
+                TopologyView(nodes: model.visibleTopology, selection: selection)
+            }
         case .serial:
             SerialDeviceTable(devices: model.visibleSerialDevices, selection: selection)
         case .events:
@@ -60,15 +65,28 @@ struct MainWindowView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .automatic) {
-            Toggle(isOn: showHubs) {
-                Label(R.L.Common_SHOW_HUBS, systemImage: "point.3.connected.trianglepath.dotted")
+        if model.selectedSection == .topology {
+            ToolbarItem {
+                Picker(R.L.TopologyView_MODE, selection: $showGraph) {
+                    Text(R.L.TopologyView_TREE).tag(false)
+                    Text(R.L.TopologyView_GRAPH).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
             }
-            .toggleStyle(.button)
-            .help(R.L.Common_SHOW_HUBS)
         }
 
-        ToolbarSpacer(.fixed)
+        if model.selectedSection != .topology || !showGraph {
+            ToolbarItem(placement: .automatic) {
+                Toggle(isOn: showHubs) {
+                    Label(R.L.Common_SHOW_HUBS, systemImage: "point.3.connected.trianglepath.dotted")
+                }
+                .toggleStyle(.button)
+                .help(R.L.Common_SHOW_HUBS)
+            }
+
+            ToolbarSpacer(.fixed)
+        }
 
         ToolbarItem(placement: .automatic) {
             Button {

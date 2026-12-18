@@ -71,13 +71,14 @@ private struct IOKitUSBDiscovery {
                 } ?? usbDevices.uniqueMatch(vendorID: vendorID, productID: productID)
             }
 
+            let names = deviceNames(in: ancestor, matched: matched)
             resultDevices.append(USBDevice(
                 id: serviceID,
                 bus: matched?.bus ?? bus(from: uint32(ancestor["locationID"])),
                 address: matched?.address ?? int(ancestor["USB Address"]),
                 locationID: matched?.locationID ?? locationID,
-                product: matched?.product ?? firstString(in: ancestor, keys: ["kUSBProductString", "USB Product Name"]),
-                vendor: matched?.vendor ?? firstString(in: ancestor, keys: ["kUSBVendorString", "USB Vendor Name"]),
+                product: names.product,
+                vendor: names.vendor,
                 serial: matched?.serial ?? serial,
                 vendorID: matched?.vendorID ?? vendorID,
                 productID: matched?.productID ?? productID,
@@ -122,16 +123,14 @@ private struct IOKitUSBDiscovery {
         }
         let locationID = optionalUInt32(properties["locationID"])
         let deviceClass = optionalUInt8(properties["bDeviceClass"])
+        let names = deviceNames(in: properties)
         return USBDevice(
             id: registryID(of: entry),
             bus: bus(from: locationID ?? 0),
             address: int(properties["USB Address"]),
             locationID: locationID,
-            product: firstString(
-                in: properties,
-                keys: ["kUSBProductString", "USB Product Name", "IORegistryEntryName"]
-            ),
-            vendor: firstString(in: properties, keys: ["kUSBVendorString", "USB Vendor Name"]),
+            product: names.product,
+            vendor: names.vendor,
             serial: firstString(in: properties, keys: ["USB Serial Number", "kUSBSerialNumberString"]),
             vendorID: uint16(properties["idVendor"]),
             productID: uint16(properties["idProduct"]),
@@ -139,6 +138,20 @@ private struct IOKitUSBDiscovery {
             linkSpeed: optionalUInt64(properties["UsbLinkSpeed"]),
             isHub: deviceClass == 9,
             deviceClass: deviceClass
+        )
+    }
+
+    private func deviceNames(
+        in properties: [String: Any],
+        matched: USBDevice? = nil
+    ) -> (vendor: String, product: String) {
+        let vendor = firstString(in: properties, keys: ["kUSBVendorString", "USB Vendor Name"])
+        let product = firstString(in: properties, keys: ["kUSBProductString", "USB Product Name"])
+        return USBIDDatabase.bundled.names(
+            vendorID: matched?.vendorID ?? uint16(properties["idVendor"]),
+            productID: matched?.productID ?? uint16(properties["idProduct"]),
+            vendor: vendor == "?" ? matched?.vendor ?? vendor : vendor,
+            product: product == "?" ? matched?.product ?? firstString(in: properties, keys: ["IORegistryEntryName"]) : product
         )
     }
 

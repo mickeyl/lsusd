@@ -97,3 +97,12 @@
 /* Errors */
 "Error_TITLE" = "USB data could not be read";
 "Error_DISMISS" = "Dismiss";
+
+/* Topology */
+"TopologyView_MODE" = "Topology view";
+"TopologyView_TREE" = "Tree";
+"TopologyView_GRAPH" = "Graph";
+"TopologyView_ZOOM_IN" = "Zoom in";
+"TopologyView_ZOOM_OUT" = "Zoom out";
+"TopologyView_FIT" = "Fit all devices";
+"TopologyView_HOST" = "This Mac";

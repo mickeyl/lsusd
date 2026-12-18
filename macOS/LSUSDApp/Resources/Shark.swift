@@ -259,6 +259,27 @@ public enum R {
 
         /// VID:PID
         public static var Table_VIDPID: String { return NSLocalizedString("Table_VIDPID", bundle: bundle, comment: "") }
+
+        /// Fit all devices
+        public static var TopologyView_FIT: String { return NSLocalizedString("TopologyView_FIT", bundle: bundle, comment: "") }
+
+        /// Graph
+        public static var TopologyView_GRAPH: String { return NSLocalizedString("TopologyView_GRAPH", bundle: bundle, comment: "") }
+
+        /// This Mac
+        public static var TopologyView_HOST: String { return NSLocalizedString("TopologyView_HOST", bundle: bundle, comment: "") }
+
+        /// Topology view
+        public static var TopologyView_MODE: String { return NSLocalizedString("TopologyView_MODE", bundle: bundle, comment: "") }
+
+        /// Tree
+        public static var TopologyView_TREE: String { return NSLocalizedString("TopologyView_TREE", bundle: bundle, comment: "") }
+
+        /// Zoom in
+        public static var TopologyView_ZOOM_IN: String { return NSLocalizedString("TopologyView_ZOOM_IN", bundle: bundle, comment: "") }
+
+        /// Zoom out
+        public static var TopologyView_ZOOM_OUT: String { return NSLocalizedString("TopologyView_ZOOM_OUT", bundle: bundle, comment: "") }
     }
 
     public enum D: CaseIterable {

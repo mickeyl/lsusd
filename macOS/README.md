@@ -8,7 +8,7 @@ LSUSD for macOS is a native menu-bar companion to the cross-platform `lsusd` CLI
 | --- | --- |
 | Default device list | Devices table and menu-bar summary |
 | `--hubs` | Show USB hubs toggle |
-| `--tree` | Expandable Topology view |
+| `--tree` | Expandable tree or zoomable graph with all hubs |
 | `--serial` (compatibility) | Serial table with device nodes |
 | `--watch` | Push-driven Serial event history |
 | `--json` | Copy or export JSON |
@@ -26,8 +26,22 @@ one action per path. Event history exports preserve the watch fields:
 CLI 2.1.2 also uses em dashes for missing values and automatic terminal colors.
 The native app uses em dashes in its SwiftUI interface and retains `?` in
 machine-readable exports. Terminal colors do not apply to the app. The current
-macOS app release is 2.1.4 (`macos-v2.1.4`), published separately from CLI
+macOS app release is 2.2.0 (`macos-v2.2.0`), published separately from CLI
 releases.
+
+## Offline USB names
+
+The macOS app fills missing vendor and product names independently from the
+bundled [USB ID Repository](https://github.com/usbids/usbids/tree/ccc5a57d84913b05486abf86696d36f7574ba483)
+snapshot dated 2026-11-25. Device descriptors take priority. The generic
+IOKit class name `IOUSBHostDevice` is treated as a missing product name.
+No network requests or system-wide USB database installation are needed.
+
+The unmodified `usb.ids` and its separate upstream GPLv3 license are in
+`Packages/LSUSDCore/Sources/LSUSDCore/Resources`. To refresh them, copy
+`usb.ids` and `LICENSE` (as `usb.ids.LICENSE.txt`) from the same upstream
+revision, update the link and date above, then run `make mac-test mac-build`
+from the repository root.
 
 ## Architecture
 
