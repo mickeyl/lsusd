@@ -73,6 +73,13 @@ Choose **Show All Devices** to open the main window.
 - Fill missing vendor and product names from a bundled offline USB ID
   database while preserving names reported by the device.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/lsusd-topology-dark.png">
+  <img src="docs/images/lsusd-topology.png" alt="LSUSD topology graph with 25 USB devices. The selected C920 webcam connects to the Mac through three hubs highlighted in blue.">
+</picture>
+
+*In **Topology → Graph**, the blue path traces the selected C920 webcam through three USB hubs back to the Mac.*
+
 See the complete [changelog](CHANGELOG.md) for release history.
 
 The app is deliberately independent from the CLI package. Install either or
