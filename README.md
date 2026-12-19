@@ -11,6 +11,48 @@ app that presents the CLI's discovery, topology, serial monitoring, and export
 features in a professional SwiftUI interface. The app talks to IOKit directly;
 it neither launches nor parses the Python CLI.
 
+## Installation
+
+### macOS menu-bar app
+
+LSUSD requires macOS 26 (Tahoe) or later and runs independently of the CLI.
+
+```bash
+brew install --cask mickeyl/formulae/lsusd-menubar
+```
+
+For a manual installation, download `LSUSD-2.2.0-macOS.zip` from the
+[macOS 2.2.0 release](https://github.com/mickeyl/lsusd/releases/tag/macos-v2.2.0),
+unzip it, and drag `LSUSD.app` into Applications.
+
+After either installation, open **LSUSD** from Applications. Click its USB
+and serial device counts in the menu bar to open the popover.
+
+### Command-line tool
+
+On macOS or Linux with Python 3.9 or later, use pip or pipx:
+
+```bash
+pip install lsusd
+# or
+pipx install lsusd
+```
+
+With Homebrew:
+
+```bash
+brew install mickeyl/formulae/lsusd
+```
+
+From a source checkout, run `pip install -e .` or `make install` from the
+repository root to install an editable copy into the current Python
+environment. `make check` compiles the sources, runs the unit tests, and checks
+the CLI entry point.
+
+Run `lsusd` to list connected USB devices.
+
+## About the CLI
+
 One practical motivation for `lsusd` is that Homebrew's macOS `lsusb` formula
 is a shell wrapper around `system_profiler SPUSBDataType`. On newer macOS
 systems that data type can return no devices even when many USB devices are
@@ -82,14 +124,6 @@ Choose **Show All Devices** to open the main window.
 
 See the complete [changelog](CHANGELOG.md) for release history.
 
-The app is deliberately independent from the CLI package. Install either or
-both products:
-
-```bash
-brew install mickeyl/formulae/lsusd
-brew install --cask mickeyl/formulae/lsusd-menubar
-```
-
 For local development, install XcodeGen and Shark, then use:
 
 ```bash
@@ -133,33 +167,6 @@ unknown values.
 │  └─ Bus 002 Dev 013 ID 303A:1001 Espressif USB JTAG/serial debug unit release=1.01 speed=12M device=/dev/cu.usbmodem2121101 serial=34:85:18:AA:B7:C8
 └─ Bus 008 Dev 002 ID 04E8:4001 Samsung PSSD T7 release=1.00 speed=10G serial=S5TDNS0RB02541D
 ```
-
-## Installation
-
-### pip / pipx
-
-```bash
-pip install lsusd
-# or
-pipx install lsusd
-```
-
-### Homebrew
-
-```bash
-brew tap mickeyl/formulae
-brew install lsusd
-```
-
-### From source
-
-```bash
-pip install -e .
-```
-
-Run from the repository root. Alternatively, `make install` installs an editable
-copy into the current Python environment; `make check` compiles the sources,
-runs the unit tests, and checks the CLI entry point.
 
 ## Usage
 

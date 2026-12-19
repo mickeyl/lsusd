@@ -13,6 +13,18 @@ lsusd \- list USB devices with their associated USB metadata
 .br
 .B lsusd
 .B \-\-version
+.SH INSTALLATION
+On macOS or Linux with Python 3.9 or later, install the command-line tool with
+.BR "pip install lsusd" " or " "pipx install lsusd" .
+With Homebrew, use
+.BR "brew install mickeyl/formulae/lsusd" .
+From a source checkout, run
+.B pip install \-e .
+in the repository root for an editable installation.
+.PP
+See
+.B MACOS MENU BAR APP
+below for the graphical companion.
 .SH DESCRIPTION
 .B lsusd
 discovers USB devices and displays their associated USB metadata
@@ -161,8 +173,19 @@ Print the version number and exit.
 Show a help message and exit.
 .SH MACOS MENU BAR APP
 LSUSD for macOS 26 and later is a separate graphical companion.
-Install it with
+With Homebrew, install it with
 .BR "brew install \-\-cask mickeyl/formulae/lsusd\-menubar" .
+.PP
+For a manual installation, download
+.B LSUSD\-2.2.0\-macOS.zip
+from the macOS 2.2.0 release at
+.UR https://github.com/mickeyl/lsusd/releases/tag/macos-v2.2.0
+.UE ,
+unzip it, and move
+.B LSUSD.app
+to Applications.
+.PP
+Open LSUSD from Applications after installing it.
 The menu bar shows USB and serial device counts.
 Click a count in the popover to switch lists.
 Badges mark devices added or removed while the popover is open.

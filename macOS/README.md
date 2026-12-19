@@ -2,6 +2,12 @@
 
 LSUSD for macOS is a native menu-bar companion to the cross-platform `lsusd` CLI. It targets macOS 26 and uses SwiftUI, Observation, Swift Concurrency, and direct IOKit discovery. It does not launch or parse the Python CLI.
 
+## Installation
+
+Follow the [menu-bar app installation instructions](../README.md#macos-menu-bar-app)
+for Homebrew or a manual ZIP download. Open **LSUSD** from Applications after
+installing it.
+
 ## CLI capability mapping
 
 | CLI | macOS app |
